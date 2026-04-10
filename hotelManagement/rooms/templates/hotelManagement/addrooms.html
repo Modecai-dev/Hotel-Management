@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+    {% block title%}
+        Add Room Page
+    {% endblock %}
+
+    {% block content %}
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7">
+    
+                <div class="card border-0 shadow-sm">
+    
+                    <!-- Header -->
+                    <div class="card-body p-4">
+                        <div class="text-center mb-4">
+                            <h4 class="fw-semibold mb-1">Add New Room</h4>
+                            <small class="text-muted">Fill in the details below</small>
+                        </div>
+    
+                        <form method="post" action="/add">
+                            {% csrf_token %}
+    
+                            <!-- Room Number -->
+                            <div class="mb-3">
+                                <label for="room_number" class="form-label">Room Number</label>
+                                <input 
+                                    name="room_number"
+                                    type="text" 
+                                    class="form-control" 
+                                    id="room_number" 
+                                    placeholder="e.g. 101"
+                                    value="{{ room.room_number }}"
+                                    required
+                                >
+                                <div class="form-text">Enter a unique room number</div>
+                            </div>
+    
+                            <!-- Category -->
+                            <div class="mb-3">
+                                <label class="form-label">Category</label>
+                                <select class="form-select" name="category" required>
+                                    <option disabled selected>Select category</option>
+                                    <option value="Single Room">Single Room</option>
+                                    <option value="Double Room">Double Room</option>
+                                    <option value="Suite">Suite</option>
+                                </select>
+                            </div>
+    
+                            <!-- Status -->
+                            <div class="mb-4">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" name="status" required>
+                                    <option disabled selected>Select status</option>
+                                    <option value="Available">Available</option>
+                                    <option value="Occupied">Occupied</option>
+                                </select>
+                            </div>
+    
+                            <!-- Actions -->
+                            <div class="d-flex gap-2">
+                                <a href="/" class="btn btn-light w-50">
+                                    Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary w-50">
+                                    Save Room
+                                </button>
+                            </div>
+    
+                        </form>
+                    </div>
+    
+                </div>
+    
+            </div>
+        </div>
+    
+    </div>
+    {% endblock %}

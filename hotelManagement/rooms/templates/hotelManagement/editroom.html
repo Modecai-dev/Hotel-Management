@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+    {% block  title %}
+        Edit Page
+    {% endblock  %}
+
+    {% block content %}
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7">
+    
+                <div class="card border-0 shadow-sm">
+    
+                    <div class="card-body p-4">
+                        <div class="text-center mb-4">
+                            <h4 class="fw-semibold mb-1">Edit Room</h4>
+                            <small class="text-muted">Update room details</small>
+                        </div>
+    
+                        <form method="post">
+                            {% csrf_token %}
+    
+                            <!-- Room Number -->
+                            <div class="mb-3">
+                                <label class="form-label">Room Number</label>
+                                <input type="text" class="form-control"
+                                       name="room_number"
+                                       value="{{ room.room_number }}" required>
+                            </div>
+    
+                            <!-- Category -->
+                            <div class="mb-3">
+                                <label class="form-label">Category</label>
+                                <select class="form-select" name="category" required>
+                                    <option value="Single Room" {% if room.room_category == "Single Room" %}selected{% endif %}>Single Room</option>
+                                    <option value="Double Room" {% if room.room_category == "Double Room" %}selected{% endif %}>Double Room</option>
+                                    <option value="Suite" {% if room.room_category == "Suite" %}selected{% endif %}>Suite</option>
+                                </select>
+                            </div>
+    
+                            <!-- Status -->
+                            <div class="mb-4">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" name="status" required>
+                                    <option value="Available" {% if room.room_status == "Available" %}selected{% endif %}>Available</option>
+                                    <option value="Occupied" {% if room.room_status == "Occupied" %}selected{% endif %}>Occupied</option>
+                                </select>
+                            </div>
+    
+                            <!-- Actions -->
+                            <div class="d-flex gap-2">
+                                <a href="/" class="btn btn-light w-50">Cancel</a>
+                                <button type="submit" class="btn btn-primary w-50">Update</button>
+                            </div>
+    
+                        </form>
+                    </div>
+    
+                </div>
+    
+            </div>
+        </div>
+    
+    </div>
+    
+    {% endblock  %}

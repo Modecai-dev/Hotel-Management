@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+    {% block title %}
+        View Page
+    {% endblock  %}
+
+    {% block content%}
+    <div class="container py-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7">
+    
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+    
+                        <div class="text-center mb-4">
+                            <h4 class="fw-semibold mb-1">Room Details</h4>
+                            <small class="text-muted">View room information</small>
+                        </div>
+    
+                        <!-- Details -->
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item d-flex justify-content-between">
+                                <strong>Room Number</strong>
+                                <span>{{ room.room_number }}</span>
+                            </li>
+    
+                            <li class="list-group-item d-flex justify-content-between">
+                                <strong>Category</strong>
+                                <span>{{ room.room_category }}</span>
+                            </li>
+    
+                            <li class="list-group-item d-flex justify-content-between">
+                                <strong>Status</strong>
+                                <span class="badge 
+                                    {% if room.room_status == 'Available' %}bg-success
+                                    {% else %}bg-danger
+                                    {% endif %}
+                                ">
+                                    {{ room.room_status }}
+                                </span>
+                            </li>
+                        </ul>
+    
+                        <!-- Actions -->
+                        <div class="d-flex gap-2">
+                            <a href="/" class="btn btn-light w-50">Back</a>
+                            <a href="{% url 'editRoom' room.id %}" class="btn btn-primary btn-modern d-flex align-items-center gap-2">  <i class="bi bi-pencil-square"></i>Edit</a>
+                            <a href="{% url 'deleteRoom' room.id %}" class="btn btn-danger btn-modern d-flex align-items-center gap-2"> <i class="bi bi-trash"></i>Delete</a>
+                        </div>
+    
+                    </div>
+                </div>
+    
+            </div>
+        </div>
+    
+    </div>
+    
+    {% endblock  %}
