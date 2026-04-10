@@ -8,7 +8,7 @@ def room(request):
         form = RoomForm(request.POST)
     else:
         form = RoomForm()
-    return render(request, 'hotelManagement/roo.html', {'form': form})
+    return render(request, 'hotelManagement/rooms2.html', {'form': form})
 
 def homePage(request):
     total_rooms = 0
