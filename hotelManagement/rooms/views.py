@@ -6,9 +6,62 @@ from rooms.forms import RoomForm, RoomTypeForm
 def room(request):
     if request.method == 'POST':
         form = RoomForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('/')
     else:
         form = RoomForm()
     return render(request, 'hotelManagement/rooms2.html', {'form': form})
+
+
+def roomCategory(request):
+    if request.method == 'POST':
+        form = RoomTypeForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('/')
+    else:
+        form = RoomTypeForm()
+    return render(request, 'hotelManagement/roomCategory.html', {'form': form})
+
+
+def roomCategoryList(request):
+    room_category = RoomType.objects.all()
+
+    context = {
+        'roomCategory': room_category
+    }
+    return render(request, "hotelManagement/roomCategoryList.html", context)
+
+
+def roomsList(request):
+    all_rooms = Room.objects.all()
+
+    context = {
+        'rooms': all_rooms
+    }
+    return render(request, "hotelManagement/roomslist.html", context)
+
+
+def roomsEdit(request, room_id):
+    rooms = Room.objects.get(room_id)
+    if request.method == 'POST':
+        form = RoomForm(request.POST, instance=rooms)
+
+        if form.is_valid():
+            form.save()
+            return redirect('/')
+    else:
+        form = RoomForm(instance=rooms)
+    return render(request, 'hotelManagement/rooms2.html', {'form': form})
+
+
+
+
+
+
 
 def homePage(request):
     total_rooms = 0

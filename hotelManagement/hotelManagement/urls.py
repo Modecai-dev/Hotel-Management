@@ -16,11 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from rooms.views import homePage, addRoom, viewRoom, editRoom, deleteRoom, room
+from rooms.views import homePage, addRoom, viewRoom, editRoom, deleteRoom, room, roomCategory, roomCategoryList, roomsList, roomsEdit
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('room', room),
+    path('roomCategory', roomCategory),
+    path('roomCategoryList', roomCategoryList),
+    path('roomsList', roomsList),
+    path('roomsEdit/<int:room_id>/', roomsEdit, name='editRoom'),
+
     path('', homePage, name='homePage'),
     path('add', addRoom, name='addRoom'),
     path('view/<int:room_id>/', viewRoom, name='viewRoom'),
