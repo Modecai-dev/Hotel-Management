@@ -1,3 +1,4 @@
 hotelManagement/db.sqlite3
 .venv/
 venv/
+hotelManagement/rooms/__pycache__/
