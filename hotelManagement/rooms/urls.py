@@ -3,10 +3,10 @@ from .views import homePage, addRoom, viewRoom, editRoom, deleteRoom, room, room
 
 urlpatterns = [
     path('', room, name='room'),
-    path('roomCategory', roomCategory),
-    path('roomCategoryList', roomCategoryList),
-    path('roomsList', roomsList, name='rooms_list'),
-    path('roomsEdit/<int:room_id>/', roomsEdit, name='editRoom'),
+    path('Category', roomCategory),
+    path('CategoryList', roomCategoryList),
+    path('List', roomsList, name='rooms_list'),
+    path('Edit/<int:room_id>/', roomsEdit, name='editRoom'),
 
     # path('', homePage, name='homePage'),
     # path('add', addRoom, name='addRoom'),

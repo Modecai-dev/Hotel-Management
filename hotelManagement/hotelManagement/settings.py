@@ -128,3 +128,6 @@ STATICFILES_DIRS = [
 ]
 CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap5'
 CRISPY_TEMPLATE_PACK = 'bootstrap5'
+
+# Ability to customize login(the app('staff') then dot the name of the model('Staff'))
+AUTH_USER_MODEL = 'staff.Staff'
