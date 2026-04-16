@@ -1,7 +1,12 @@
 {% extends 'base2.html' %}
+{% load static %}
 
 {% block title %}
     Customer List
+{% endblock %}
+
+{% block extra_css %}
+        <link rel="stylesheet" href="{% static 'css/gcl.css' %}">
 {% endblock %}
 
 {% block content %}
