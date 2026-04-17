@@ -1,3 +1,5 @@
+{% load static %}
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,20 +8,11 @@
     <title>{% block title %}Customer Registry{% endblock %}</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- <link rel="stylesheet" href="{% static 'css/nav.css' %}"> -->
 </head>
 <body class="bg-light">
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{% url 'customer_list' %}">
-                Customer Registry
-            </a>
-
-            <a href="{% url 'add_customer' %}" class="btn btn-light btn-sm">
-                + Register Customer
-            </a>
-        </div>
-    </nav>
+    {% include 'includes/nav.html' %}
 
     <div class="container py-5">
         {% block content %}

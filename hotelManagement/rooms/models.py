@@ -7,12 +7,24 @@ class RoomType(models.Model):
 
     def __str__(self):
         return self.name
+    
 
 class Room(models.Model):
+
+    STATUS_CHOICES = [
+        ('available', 'Available'),
+        ('occupied', 'Occupied'),
+    ]
+
     room_number = models.CharField(max_length=10, unique=True)
-    room_category = models.ForeignKey(
-        RoomType,
-        on_delete=models.CASCADE
+    room_category = models.ForeignKey(RoomType, on_delete=models.CASCADE)
+    room_status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='available'
     )
-    room_status = models.CharField(max_length=20, default='available')
+
+    def __str__(self):
+        return self.room_number
+
     

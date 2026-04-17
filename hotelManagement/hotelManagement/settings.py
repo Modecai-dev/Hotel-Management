@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'payments',
     'crispy_forms',
     'crispy_bootstrap5',
+    'staff',
+    'django.contrib.humanize',
 
 ]
 
@@ -122,5 +124,11 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    BASE_DIR / 'static'
+]
 CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap5'
 CRISPY_TEMPLATE_PACK = 'bootstrap5'
+
+# Ability to customize login(the app('staff') then dot the name of the model('Staff'))
+AUTH_USER_MODEL = 'staff.Staff'

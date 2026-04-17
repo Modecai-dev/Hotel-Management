@@ -15,18 +15,17 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-<<<<<<< HEAD
 from django.urls import path, include
-=======
 from django.urls import path, include 
->>>>>>> login-ft
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('rooms.urls')),
-<<<<<<< HEAD
-=======
-    path('guest', include('guests.urls'))
+    path('rooms/', include('rooms.urls')),
+    path('guest/', include('guests.urls')),
+    path('', include('staff.urls')),
+    path('payments/', include('payments.urls')),
+    path('reports/', include('reports.urls'))
+    
     
     # path('', homePage, name='homePage'),
     # path('add', addRoom, name='addRoom'),
@@ -34,5 +33,4 @@ urlpatterns = [
     # path('edit/<int:room_id>/', editRoom, name='editRoom'),
     # path('delete/<int:room_id>/', deleteRoom, name='deleteRoom'),
 
->>>>>>> login-ft
 ]

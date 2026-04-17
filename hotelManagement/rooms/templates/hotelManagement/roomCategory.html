@@ -1,16 +1,55 @@
-{% extends 'base.html' %}
 
-    {% block title %}
-        Room Category
-    {% endblock  %}
 
-    {% block content %}
-        <div class="container">
-            <form method="post">
-                {% csrf_token %}
-                {{ form.as_p }}
+    {% extends 'base3.html' %}
+    {% load static %}
 
-                <button type="submit">Submit</button>
-            </form>
+{% block title %}Add Room Category{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/rc.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <h3 class="fw-bold mb-4 text-center">
+                    Add Room Category
+                </h3>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if form.is_bound and field.errors %}
+                                <div class="text-danger small">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <button class="btn btn-primary w-100">
+                        Save Category
+                    </button>
+
+                </form>
+
+            </div>
         </div>
-    {% endblock  %}
+
+    </div>
+</div>
+
+{% endblock %}
