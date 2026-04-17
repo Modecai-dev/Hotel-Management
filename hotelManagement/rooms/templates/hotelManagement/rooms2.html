@@ -1,17 +1,49 @@
-{% extends 'base.html' %}
+{% extends 'base3.html' %}
 {% load crispy_forms_tags %}
 
-    {% block title %}
-        Rooms - Hotel Management 
-    {% endblock  %}
+{% block title %}Add / Edit Room{% endblock %}
 
-    {% block content %}
-        <div class="container">
-            <form method="post" novalidate>
-                {% csrf_token %}
-                {{ form | crispy }}
+{% block content %}
 
-                <button type="submit" class="btn btn-primary">Submit</button>
-            </form>
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <h3 class="fw-bold mb-4 text-center">
+                    Room Form
+                </h3>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if form.is_bound and field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ field.errors }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Save Room
+                    </button>
+
+                </form>
+
+            </div>
         </div>
-    {% endblock  %}
+
+    </div>
+</div>
+
+{% endblock %}

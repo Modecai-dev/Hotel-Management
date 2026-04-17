@@ -1,0 +1,39 @@
+{% extends 'base3.html' %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Reports Dashboard</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="card p-4 shadow-sm">
+            <h6>Total Rooms</h6>
+            <h3>{{ total_rooms }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-4 shadow-sm">
+            <h6>Total Customers</h6>
+            <h3>{{ total_customers }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-4 shadow-sm">
+            <h6>Total Payments</h6>
+            <h3>{{ total_payments }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card p-4 shadow-sm">
+            <h6>Total Revenue</h6>
+            <h3>UGX {{ total_revenue|floatformat:0 }}</h3>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
